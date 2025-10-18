@@ -1,0 +1,308 @@
+/* Шрифты */
+@font-face {
+  font-family: 'MyCustomFont';
+  src: url('./fonts/Helmswald.otf');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MyCustomFontSecond';
+  src: url('./fonts/DreiFraktur.ttf');
+  font-display: swap;
+}
+
+/* Темы */
+.theme-light {
+  --bg-image: url('/light-bg.jpg');
+  --bg-overlay: rgba(255, 240, 220, 0.13);
+  --text-color: #ffffff;
+  --accent-color: #713e0b;
+  --btn-bg: rgba(200, 130, 8, 0.537);
+  --btn-text: #3b2c20;
+  --btn-hover-bg: rgba(255, 255, 255, 0.3);
+  --card-bg: rgba(215, 160, 77, 0.45);
+  --card-text: #3b2c20;
+}
+
+.theme-dark {
+  --bg-image: url('/dark-bg.jpg');
+  --bg-overlay: rgba(10, 10, 30, 0.13);
+  --text-color: #e0e0f0;
+  --accent-color: #8a00ff;
+  --btn-bg: rgba(255, 255, 255, 0.07);
+  --btn-text: #e0e0f0;
+  --btn-hover-bg: rgba(255, 255, 255, 0.2);
+  --card-bg: rgba(0, 0, 0, 0.6);
+  --card-text: #e0e0f0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-image) center/cover no-repeat fixed;
+  color: var(--text-color);
+  font-family: 'MyCustomFontSecond';
+}
+
+.app {
+  min-height: 100vh;
+}
+
+/* Навигация */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-link,
+.theme-toggle-btn {
+  font-family: 'MyCustomFont';
+  text-decoration: none;
+  color: var(--btn-text);
+  background-color: var(--btn-bg);
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover,
+.theme-toggle-btn:hover {
+  background-color: var(--btn-hover-bg);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.nav-link.active {
+  border-bottom: 2px solid var(--accent-color);
+}
+
+/* Сетка товаров */
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 20px;
+}
+
+/* Карточка товара */
+.product-card {
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  width: 280px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+.product-image {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.product-info {
+  margin-top: 12px;
+}
+
+.product-name {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.product-price {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+/* Кнопка добавить */
+.cart-btn {
+  padding: 10px 14px;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: 'MyCustomFont';
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cart-btn:hover {
+  background-color: var(--btn-hover-bg);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.quantity-counter {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+/* Страница корзины */
+.cart-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.cart-products {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.cart-product {
+  display: flex;
+  gap: 20px;
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+}
+
+.cart-product-image {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 0 12px var(--accent-color);
+}
+
+.cart-product-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cart-product-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  font-family: 'MyCustomFontSecond';
+}
+
+.cart-product-price,
+.cart-product-quantity {
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+.remove-btn {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: 'MyCustomFont';
+  background-color: transparent;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.remove-btn:hover {
+  background-color: var(--accent-color);
+  color: var(--btn-bg);
+}
+
+.cart-total {
+  font-size: 1.8rem;
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.clear-btn {
+  padding: 10px 16px;
+  font-family: 'MyCustomFont';
+  background-color: transparent;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
+  color: var(--accent-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-btn:hover {
+  background-color: var(--accent-color);
+  color: var(--btn-bg);
+}
+
+/* Пустая корзина */
+.empty-cart {
+  text-align: center;
+  margin-top: 100px;
+  font-size: 1.5rem;
+  color: var(--text-color);
+}
+
+/* Добавь эти стили в твой CSS файл */
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.quantity-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-color);
+  background: transparent;
+  color: var(--accent-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-family: 'MyCustomFont';
+}
+
+.quantity-btn:hover {
+  background: var(--accent-color);
+  color: white;
+}
+
+.quantity-display {
+  font-size: 1.2rem;
+  font-weight: bold;
+  min-width: 30px;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.item-total {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  margin: 5px 0 0 0;
+}
+
+.ghost-div{
+  display: flex;
+  justify-content: center;
+  height: 9rem;
+}
+
+.ghost{
+  font-size: 6rem;
+  align-items: center;
+}
